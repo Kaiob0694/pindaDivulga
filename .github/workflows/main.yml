@@ -8,6 +8,7 @@ jobs:
   web-deploy:
     name: 🎉 Deploy
     runs-on: ubuntu-latest
+    environment: ftp_host
     steps:
     - name: 🚚 Get latest code
       uses: actions/checkout@v4
@@ -17,5 +18,5 @@ jobs:
       with:
         server: ftpupload.net
         username: if0_41226530
-        password: QVWDPXpEcG
+        password: ${{secrets.ftp_password}}
         server-dir: /htdocs/
